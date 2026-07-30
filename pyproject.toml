@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uspex-wrapper"
+version = "0.1.0"
+description = "Дружелюбная CLI-оболочка вокруг USPEX: понятные параметры, советы по скорости, анализ результатов и просмотр в VESTA."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "uspex-wrapper" }]
+keywords = ["uspex", "crystal structure prediction", "vesta", "materials"]
+
+# Зависимостей нет: только стандартная библиотека Python.
+dependencies = []
+
+[project.scripts]
+uspex-wrap = "uspex_wrapper.cli:main"
+
+[tool.setuptools]
+packages = ["uspex_wrapper"]

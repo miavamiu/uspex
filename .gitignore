@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Временные файлы обёртки
+_roundtrip_test.txt
+_wizard_test.txt
+INPUT_test.txt
