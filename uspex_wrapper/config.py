@@ -48,15 +48,23 @@ def find_uspex(explicit: Optional[str] = None) -> Optional[str]:
     cfg = load_config()
     if cfg.get("uspex_exec"):
         return cfg["uspex_exec"]
-    for name in ("uspex", "USPEX", "uspex.exe", "USPEX.exe"):
+    for name in ("uspex", "USPEX", "uspex.exe", "USPEX.exe", "uspex.sh"):
         found = shutil.which(name)
         if found:
             return found
-    # Типичные места установки на Windows.
+    home = os.path.expanduser("~")
+    # Типичные места установки (Windows + Linux/macOS).
     candidates = [
+        # Windows
         os.path.join(os.environ.get("LOCALAPPDATA", ""), "uspex_sfx"),
         r"C:\USPEX\uspex.exe",
         r"C:\Program Files\USPEX\uspex.exe",
+        # Linux / macOS
+        "/opt/uspex/uspex",
+        "/usr/local/bin/uspex",
+        os.path.join(home, ".local", "bin", "uspex"),
+        os.path.join(home, "uspex", "uspex"),
+        os.path.join(home, "USPEX", "uspex"),
     ]
     for c in candidates:
         if c and os.path.isfile(c):
@@ -84,15 +92,20 @@ def find_vesta(explicit: Optional[str] = None) -> Optional[str]:
         os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
         "C:\\",
         os.path.expanduser("~"),
+        # Linux / macOS
+        "/opt", "/usr/local", "/usr/local/bin", "/Applications",
     ]
     subpaths = [
         "VESTA-win64\\VESTA.exe",
         "VESTA-win32\\VESTA.exe",
         "VESTA\\VESTA.exe",
         "VESTA.exe",
-        # macOS / Linux
+        # macOS
         "VESTA.app/Contents/MacOS/VESTA",
+        # Linux
         "VESTA/VESTA",
+        "VESTA",
+        "vesta",
     ]
     for base in program_dirs:
         if not base:

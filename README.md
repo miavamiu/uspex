@@ -39,6 +39,25 @@ py -m pip install -e .
 То же меню можно вызвать из терминала: `py -m uspex_wrapper` (без аргументов) или
 `uspex-wrap menu`.
 
+### Linux / macOS
+
+Обёртка кроссплатформенная — тот же код работает и на Linux/macOS. Запуск меню:
+
+```bash
+cd /путь/к/uspex
+bash "НАЧАТЬ-ЗДЕСЬ.sh"        # или: python3 -m uspex_wrapper
+```
+
+Путь к Linux-версии USPEX (например, к скрипту `uspex_2607.sh` или установленной
+команде `uspex`) указывается так же, как на Windows — в меню (пункт 6) или командой:
+
+```bash
+uspex-wrap config --exec "/путь/к/uspex"        # или .../uspex_2607.sh
+```
+
+`.sh`-скрипты обёртка запускает через `bash`, поэтому бит `+x` не обязателен.
+VESTA ищется в `/opt`, `/usr/local`, `/Applications` и в `PATH`.
+
 ## Быстрый старт (команды)
 
 ```powershell

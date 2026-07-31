@@ -73,10 +73,14 @@ def run(workdir: str,
 
     # Сборка команды. Поддерживаем как строку с пробелами, так и один путь.
     cmd: List[str]
-    if os.path.isfile(uspex) or os.path.sep in uspex:
+    has_sep = os.path.sep in uspex or (os.altsep and os.altsep in uspex)
+    if os.path.isfile(uspex) or has_sep:
         cmd = [uspex]
     else:
         cmd = uspex.split()
+    # На Linux/macOS .sh-скрипт запускаем через bash — не зависим от бита +x.
+    if os.name != "nt" and len(cmd) == 1 and cmd[0].endswith(".sh"):
+        cmd = ["bash"] + cmd
     if extra_args:
         cmd += extra_args
 
